@@ -16,6 +16,14 @@ venv
 # Środowisko i sekrety
 .env
 .env.*
+!.env.example
+
+# Agent i lokalne kopie
+.cursor/
+AGENT_HISTORY.md
+AGENT_HISTORY_ARCHIWUM.md
+backup/
+backups/
 
 # System i Git
 .git

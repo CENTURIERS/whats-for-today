@@ -1,6 +1,33 @@
 # whats-for-today
 System zawierający przepisy i wspierający wymyślanie dań. Dlaczego taki system? a to dlatego, że każdy z nas zastanawia się co dzisiaj na obiad, co kupić albo co zrobić z tego co mam bo 10-ty za rogiem ahahha
 
+## Uruchomienie (Docker Compose)
+
+Wymagania: [Docker](https://docs.docker.com/get-docker/) z pluginem Compose (Docker Desktop na Windows/macOS).
+
+1. Sklonuj repozytorium i wejdź do folderu projektu.
+2. Skopiuj plik zmiennych środowiskowych i ustaw hasło bazy (oraz opcjonalnie `API_KEY`):
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Edytuj `.env` — zmień przynajmniej `DB_PASSWORD`. Plik `.env` nie trafia do repozytorium.
+
+3. Zbuduj i uruchom PostgreSQL, backend (FastAPI) i frontend (React):
+
+   ```bash
+   docker compose up --build
+   ```
+
+4. Po starcie:
+   - frontend: [http://localhost:5173](http://localhost:5173)
+   - API: [http://localhost:8000](http://localhost:8000)
+   - dokumentacja OpenAPI: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+Backend czeka na healthcheck bazy, a przy pierwszym uruchomieniu wykonuje migracje Alembic (`alembic upgrade head`). Dane PostgreSQL są w wolumenie Docker `db_data`.
+
+**Problemy:** jeśli backend pada przy starcie, sprawdź `docker compose logs backend` oraz czy `.env` ma te same `DB_*` co przy pierwszym `up` (zmiana hasła przy istniejącym wolumenie wymaga `docker compose down -v` albo ręcznej zmiany w bazie).
 
 # Schemat Bazy Danych (ERD)
 
