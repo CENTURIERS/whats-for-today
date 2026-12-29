@@ -1,22 +1,14 @@
-"""Uruchomienie kontenera: migracje Alembic, potem uvicorn (bez skryptów shell)."""
-
-from __future__ import annotations
-
 import os
 import sys
 
+from alembic.config import Config
 
-def run_migrations() -> None:
-    if not os.environ.get("DATABASE_URL"):
-        return
-    from alembic import command
-    from alembic.config import Config
+from alembic import command
 
-    command.upgrade(Config("alembic.ini"), "head")
+if __name__ == "__main__":
+    if os.environ.get("DATABASE_URL"):
+        command.upgrade(Config("alembic.ini"), "head")
 
-
-def main() -> None:
-    run_migrations()
     os.execvp(
         sys.executable,
         [
@@ -31,7 +23,3 @@ def main() -> None:
             "--reload",
         ],
     )
-
-
-if __name__ == "__main__":
-    main()

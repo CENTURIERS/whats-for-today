@@ -1,15 +1,12 @@
-"""Idempotentny seed: kategorie, tagi, składniki i 20 przepisów z seed/data.json."""
-
-from __future__ import annotations
+# Seed z pliku data.json — można odpalać wielokrotnie, nie duplikuje przepisów po nazwie
 
 import json
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
 
-from database import get_session_factory
+from database import SessionLocal
 from models import (
     Category,
     Ingredient,
@@ -25,11 +22,7 @@ DATA_PATH = Path(__file__).with_name("data.json")
 EXPECTED_RECIPES = 20
 
 
-def _now() -> datetime:
-    return datetime.now(UTC).replace(tzinfo=None)
-
-
-def load_data() -> dict:
+def load_data():
     with DATA_PATH.open(encoding="utf-8") as f:
         data = json.load(f)
     recipes = data.get("recipes", [])
@@ -40,7 +33,7 @@ def load_data() -> dict:
     return data
 
 
-def get_or_create_user(session: Session, payload: dict) -> User:
+def get_or_create_user(session, payload):
     email = payload["email"]
     user = session.scalar(select(User).where(User.email == email))
     if user:
@@ -51,15 +44,15 @@ def get_or_create_user(session: Session, payload: dict) -> User:
         firstname=payload.get("firstname"),
         surname=payload.get("surname"),
         is_active=True,
-        created_at=_now(),
-        updated_at=_now(),
+        created_at=datetime.now(),
+        updated_at=datetime.now(),
     )
     session.add(user)
     session.flush()
     return user
 
 
-def get_or_create_category(session: Session, name: str, description: str | None) -> Category:
+def get_or_create_category(session, name, description=None):
     row = session.scalar(select(Category).where(Category.name == name))
     if row:
         return row
@@ -69,7 +62,7 @@ def get_or_create_category(session: Session, name: str, description: str | None)
     return row
 
 
-def get_or_create_tag(session: Session, payload: dict) -> Tag:
+def get_or_create_tag(session, payload):
     name = payload["name"]
     row = session.scalar(select(Tag).where(Tag.name == name))
     if row:
@@ -85,7 +78,7 @@ def get_or_create_tag(session: Session, payload: dict) -> Tag:
     return row
 
 
-def get_or_create_ingredient(session: Session, payload: dict) -> Ingredient:
+def get_or_create_ingredient(session, payload):
     name = payload["name"]
     row = session.scalar(select(Ingredient).where(Ingredient.name == name))
     if row:
@@ -101,13 +94,13 @@ def get_or_create_ingredient(session: Session, payload: dict) -> Ingredient:
     return row
 
 
-def recipe_exists(session: Session, name: str) -> bool:
+def recipe_exists(session, name):
     return (
         session.scalar(select(Recipe.id).where(Recipe.name == name).limit(1)) is not None
     )
 
 
-def link_recipe_tag(session: Session, recipe_id: int, tag_id: int) -> None:
+def link_recipe_tag(session, recipe_id, tag_id):
     exists = session.scalar(
         select(RecipeTag.recipe_id)
         .where(RecipeTag.recipe_id == recipe_id, RecipeTag.tag_id == tag_id)
@@ -118,15 +111,7 @@ def link_recipe_tag(session: Session, recipe_id: int, tag_id: int) -> None:
     session.add(RecipeTag(recipe_id=recipe_id, tag_id=tag_id))
 
 
-def seed_recipe(
-    session: Session,
-    payload: dict,
-    user_id: int,
-    categories: dict[str, Category],
-    tags: dict[str, Tag],
-    ingredients: dict[str, Ingredient],
-) -> bool:
-    """Zwraca True jeśli utworzono nowy przepis, False jeśli już był (idempotencja)."""
+def seed_recipe(session, payload, user_id, categories, tags, ingredients):
     name = payload["name"]
     if recipe_exists(session, name):
         return False
@@ -141,8 +126,8 @@ def seed_recipe(
         summary=payload.get("summary"),
         estimated_time=payload.get("estimated_time"),
         portions=payload.get("portions", 1),
-        created_at=_now(),
-        updated_at=_now(),
+        created_at=datetime.now(),
+        updated_at=datetime.now(),
     )
     session.add(recipe)
     session.flush()
@@ -154,12 +139,15 @@ def seed_recipe(
 
     for item in payload.get("ingredients", []):
         ing = ingredients[item["name"]]
+        amount = float(item["amount"])
+        unit = item["unit"]
         session.add(
             RecipeIngredient(
                 recipe_id=recipe.id,
                 ingredient_id=ing.id,
-                amount=float(item["amount"]),
-                unit=item["unit"],
+                raw_measure=f"{amount} {unit}".strip(),
+                amount=amount,
+                unit=unit,
             )
         )
 
@@ -169,24 +157,23 @@ def seed_recipe(
     return True
 
 
-def run_seed() -> None:
+def run_seed():
     data = load_data()
-    SessionLocal = get_session_factory()
-
-    with SessionLocal() as session:
+    session = SessionLocal()
+    try:
         user = get_or_create_user(session, data["seed_user"])
 
-        categories: dict[str, Category] = {}
+        categories = {}
         for c in data["categories"]:
             row = get_or_create_category(session, c["name"], c.get("description"))
             categories[c["name"]] = row
 
-        tags: dict[str, Tag] = {}
+        tags = {}
         for t in data["tags"]:
             row = get_or_create_tag(session, t)
             tags[t["name"]] = row
 
-        ingredients: dict[str, Ingredient] = {}
+        ingredients = {}
         for ing in data["ingredients"]:
             row = get_or_create_ingredient(session, ing)
             ingredients[ing["name"]] = row
@@ -202,14 +189,12 @@ def run_seed() -> None:
                 skipped += 1
 
         session.commit()
-
-    print(
-        f"Seed zakończony: utworzono {created} przepisów, "
-        f"pominięto (już istnieją) {skipped}."
-    )
+        print(f"Seed: dodano {created}, pominięto {skipped}")
+    finally:
+        session.close()
 
 
-def main() -> None:
+def main():
     run_seed()
 
 

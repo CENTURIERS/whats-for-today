@@ -14,6 +14,9 @@ AGENT_HISTORY_ARCHIWUM.md
 backup/
 backups/
 
+# Makiety / wizualki frontendu (lokalne HTML, nie część aplikacji)
+wizualka/
+
 # Python
 __pycache__/
 *.py[cod]
