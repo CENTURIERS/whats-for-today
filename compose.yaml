@@ -1,18 +1,38 @@
 services:
+  db:
+    image: postgres:16-alpine
+    container_name: database
+    ports:
+      - "${DB_PORT}:5432"
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
   backend:
     build: ./backend
     container_name: backend
     ports:
       - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      WATCHFILES_FORCE_POLLING: "true"
     volumes:
       - ./backend:/app
-    environment:
-      - DATABASE_URL=${DB_URL}
-      - DATABASE_USER=${DB_USER}
-      - DATABASE_PASSWORD=${DB_PASSWORD}
-      - WATCHFILES_FORCE_POLLING=true
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+
   frontend:
     build: ./frontend
     container_name: frontend
@@ -21,16 +41,6 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
-  db:
-    image: postgres:16-alpine
-    container_name: database
-    ports:
-      - "${DB_PORT}:5432"
-    environment:
-      - POSTGRES_DB=${DB_NAME}
-      - POSTGRES_USER=${DB_USER}
-      - POSTGRES_PASSWORD=${DB_PASSWORD}
-    volumes:
-      - db_data:/var/lib/postgresql/data
+
 volumes:
   db_data:
