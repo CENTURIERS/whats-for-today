@@ -1,0 +1,35 @@
+/* Smaczna Książka — z wizualka/smaczna_ksi_ka_design_system.md */
+:root {
+  --sk-terracotta: #c8643b;
+  --sk-olive: #6b7f5a;
+  --sk-amber: #d9a441;
+  --sk-surface: #faf7f2;
+  --sk-border: #e8e2d9;
+  --sk-charcoal: #2b2622;
+  --sk-warm-gray: #6f675f;
+
+  --sk-primary: #c8643b;
+  --sk-primary-container: #ffede7;
+  --sk-on-primary-container: #5a1b00;
+  --sk-secondary-container: #e2f8cb;
+  --sk-on-secondary-container: #243517;
+  --sk-surface-lowest: #ffffff;
+  --sk-surface-low: #f3f0eb;
+  --sk-surface-container: #efece6;
+  --sk-on-surface: #2b2622;
+  --sk-on-surface-variant: #6f675f;
+  --sk-outline: #89726a;
+  --sk-outline-variant: #e8e2d9;
+  --sk-error: #ba1a1a;
+
+  --sk-shadow-sm: 0 1px 3px rgba(43, 38, 34, 0.04);
+  --sk-shadow-md: 0 4px 12px rgba(43, 38, 34, 0.06);
+
+  --sk-radius: 8px;
+  --sk-radius-md: 12px;
+  --sk-font-display: 'Lora', Georgia, serif;
+  --sk-font-body: 'Inter', system-ui, sans-serif;
+
+  --sk-ease: ease-out;
+  --sk-duration: 150ms;
+}
