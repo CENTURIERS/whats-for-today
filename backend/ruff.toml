@@ -1,0 +1,8 @@
+target-version = "py312"
+line-length = 100
+
+# models.py i migracje — starszy kod, bez masowego lintu w 0.5
+exclude = ["alembic/versions", "models.py"]
+
+[lint]
+select = ["E", "F", "I"]

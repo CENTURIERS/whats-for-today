@@ -1,9 +1,9 @@
 import os
 import sys
 
-from alembic import command
 from alembic.config import Config
 
+from alembic import command
 
 if __name__ == "__main__":
     if os.environ.get("DATABASE_URL"):
