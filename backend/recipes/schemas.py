@@ -27,8 +27,9 @@ class RecipeListItem(BaseModel):
 
 class RecipeIngredientLine(BaseModel):
     name: str | None
-    amount: float
-    unit: str
+    amount: float | None
+    unit: str | None
+    raw_measure: str | None = None
 
 
 class RecipeStepLine(BaseModel):

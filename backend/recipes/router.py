@@ -94,7 +94,12 @@ def get_recipe(recipe_id: int, db: Session = Depends(get_db)):
     for ri in przepis.recipe_ingredients:
         nazwa = ri.ingredient.name if ri.ingredient else None
         skladniki.append(
-            RecipeIngredientLine(name=nazwa, amount=ri.amount, unit=ri.unit)
+            RecipeIngredientLine(
+                name=nazwa,
+                amount=ri.amount,
+                unit=ri.unit,
+                raw_measure=ri.raw_measure,
+            )
         )
 
     kroki = []

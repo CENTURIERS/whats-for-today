@@ -8,9 +8,11 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     UniqueConstraint,
+    func,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -18,10 +20,12 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 class Base(DeclarativeBase):
     pass
 
+
 # User + auth tokeny
 
+
 class User(Base):
-    __tablename__ = "user"
+    __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     nickname: Mapped[str | None] = mapped_column(String)
@@ -46,11 +50,17 @@ class User(Base):
         back_populates="user"
     )
 
+    __table_args__ = (
+        Index("uq_users_email_lower", func.lower(email), unique=True),
+        Index("uq_users_nickname_lower", func.lower(nickname), unique=True),
+    )
+
+
 class PasswordResetToken(Base):
     __tablename__ = "password_reset_token"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    user_id: Mapped[int | None] = mapped_column(ForeignKey("user.id"))
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     token: Mapped[str] = mapped_column(String, nullable=False, unique=True)
     expires_at: Mapped[datetime | None] = mapped_column(DateTime)
     used_at: Mapped[datetime | None] = mapped_column(DateTime)
@@ -58,11 +68,12 @@ class PasswordResetToken(Base):
 
     user: Mapped[User | None] = relationship(back_populates="password_reset_tokens")
 
+
 class EmailVerificationToken(Base):
     __tablename__ = "email_verification_token"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    user_id: Mapped[int | None] = mapped_column(ForeignKey("user.id"))
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     token: Mapped[str] = mapped_column(String, nullable=False, unique=True)
     expires_at: Mapped[datetime | None] = mapped_column(DateTime)
     used_at: Mapped[datetime | None] = mapped_column(DateTime)
@@ -73,6 +84,7 @@ class EmailVerificationToken(Base):
 
 # kateogire / tagi / skladniki (slowniki)
 
+
 class Category(Base):
     __tablename__ = "category"
 
@@ -81,6 +93,7 @@ class Category(Base):
     description: Mapped[str | None] = mapped_column(String)
 
     recipes: Mapped[list[Recipe]] = relationship(back_populates="category")
+
 
 class Tag(Base):
     __tablename__ = "tag"
@@ -93,14 +106,13 @@ class Tag(Base):
 
     recipe_tags: Mapped[list[RecipeTag]] = relationship(back_populates="tag")
 
+
 class Ingredient(Base):
     __tablename__ = "ingredient"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str | None] = mapped_column(String)
-    # country or species or plants
     origin: Mapped[str | None] = mapped_column(String)
-    # sweet, sour, etc.
     type: Mapped[str | None] = mapped_column(String)
     description: Mapped[str | None] = mapped_column(String)
     photo_url: Mapped[str | None] = mapped_column(String)
@@ -109,17 +121,28 @@ class Ingredient(Base):
         back_populates="ingredient"
     )
 
+    __table_args__ = (
+        Index("uq_ingredient_name_lower", func.lower(name), unique=True),
+    )
+
+
 # Recipe + powiazanie tabele
+
 
 class Recipe(Base):
     __tablename__ = "recipe"
+    __table_args__ = (
+        UniqueConstraint("source", "external_id", name="uq_recipe_source_external_id"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    user_id: Mapped[int | None] = mapped_column(ForeignKey("user.id"))
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    external_id: Mapped[str | None] = mapped_column(String, nullable=True)
+    source: Mapped[str | None] = mapped_column(String, nullable=True)
     name: Mapped[str | None] = mapped_column(String)
     description: Mapped[str | None] = mapped_column(String)
-    estimated_time: Mapped[int | None] = mapped_column(Integer)
-    portions: Mapped[int | None] = mapped_column(Integer, default=1)
+    estimated_time: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    portions: Mapped[int | None] = mapped_column(Integer, nullable=True)
     category_id: Mapped[int] = mapped_column(ForeignKey("category.id"), nullable=False)
     introduction: Mapped[str | None] = mapped_column(String)
     summary: Mapped[str | None] = mapped_column(String)
@@ -140,6 +163,7 @@ class Recipe(Base):
     comments: Mapped[list[Comment]] = relationship(back_populates="recipe")
     meal_plans: Mapped[list[MealPlan]] = relationship(back_populates="recipe")
 
+
 class RecipeStep(Base):
     __tablename__ = "recipe_step"
 
@@ -150,13 +174,8 @@ class RecipeStep(Base):
 
     recipe: Mapped[Recipe | None] = relationship(back_populates="steps")
 
+
 class RecipeIngredient(Base):
-    """Tabela asocjacyjna z dodatkowymi polami (amount, unit).
-
-    Indeks (recipe_id, ingredient_id) z dbdiagram = złożony PK,
-    więc para jest jednocześnie unikalna. To AI pomagalo od razu mowie bo wychaczylo 
-    """
-
     __tablename__ = "recipe_ingredient"
 
     recipe_id: Mapped[int] = mapped_column(
@@ -165,16 +184,15 @@ class RecipeIngredient(Base):
     ingredient_id: Mapped[int] = mapped_column(
         ForeignKey("ingredient.id"), primary_key=True, nullable=False
     )
-    amount: Mapped[float] = mapped_column(Float, nullable=False)
-    unit: Mapped[str] = mapped_column(String, nullable=False)
+    raw_measure: Mapped[str | None] = mapped_column(String, nullable=True)
+    amount: Mapped[float | None] = mapped_column(Float, nullable=True)
+    unit: Mapped[str | None] = mapped_column(String, nullable=True)
 
     recipe: Mapped[Recipe] = relationship(back_populates="recipe_ingredients")
     ingredient: Mapped[Ingredient] = relationship(back_populates="recipe_ingredients")
 
 
 class RecipeTag(Base):
-    """Tabela asocjacyjna recipe <-> tag (many-to-many)."""
-
     __tablename__ = "recipe_tag"
 
     recipe_id: Mapped[int] = mapped_column(
@@ -194,8 +212,8 @@ class Rating(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     rating: Mapped[int | None] = mapped_column(Integer)
-    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
-    recipe_id: Mapped[int | None] = mapped_column(ForeignKey("recipe.id"))
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    recipe_id: Mapped[int] = mapped_column(ForeignKey("recipe.id"), nullable=False)
     topic: Mapped[str | None] = mapped_column(String)
     description: Mapped[str | None] = mapped_column(String)
     photo_url: Mapped[str | None] = mapped_column(String)
@@ -204,18 +222,17 @@ class Rating(Base):
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime)
 
     user: Mapped[User] = relationship(back_populates="ratings")
-    recipe: Mapped[Recipe | None] = relationship(back_populates="ratings")
+    recipe: Mapped[Recipe] = relationship(back_populates="ratings")
 
 
 class Comment(Base):
     __tablename__ = "comment"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    user_id: Mapped[int | None] = mapped_column(ForeignKey("user.id"))
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     recipe_id: Mapped[int | None] = mapped_column(ForeignKey("recipe.id"))
     topic: Mapped[str | None] = mapped_column(String)
     description: Mapped[str | None] = mapped_column(String)
-    # self-ref: odpowiedź do innego komentarza
     comment_parent_id: Mapped[int | None] = mapped_column(ForeignKey("comment.id"))
     photo_url: Mapped[str | None] = mapped_column(String)
     created_at: Mapped[datetime | None] = mapped_column(DateTime)
@@ -235,10 +252,11 @@ class MealPlan(Base):
     __tablename__ = "meal_plan"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    user_id: Mapped[int | None] = mapped_column(ForeignKey("user.id"))
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     recipe_id: Mapped[int | None] = mapped_column(ForeignKey("recipe.id"))
     planned_date: Mapped[date | None] = mapped_column(Date)
     meal_type: Mapped[str | None] = mapped_column(String)
+    portions: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     user: Mapped[User | None] = relationship(back_populates="meal_plans")
     recipe: Mapped[Recipe | None] = relationship(back_populates="meal_plans")

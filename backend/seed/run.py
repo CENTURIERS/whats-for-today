@@ -139,12 +139,15 @@ def seed_recipe(session, payload, user_id, categories, tags, ingredients):
 
     for item in payload.get("ingredients", []):
         ing = ingredients[item["name"]]
+        amount = float(item["amount"])
+        unit = item["unit"]
         session.add(
             RecipeIngredient(
                 recipe_id=recipe.id,
                 ingredient_id=ing.id,
-                amount=float(item["amount"]),
-                unit=item["unit"],
+                raw_measure=f"{amount} {unit}".strip(),
+                amount=amount,
+                unit=unit,
             )
         )
 
