@@ -1,0 +1,513 @@
+{
+  "seed_user": {
+    "email": "seed@whats-for-today.local",
+    "nickname": "seed",
+    "firstname": "Seed",
+    "surname": "Demo"
+  },
+  "categories": [
+    { "name": "Śniadanie", "description": "Dania na początek dnia" },
+    { "name": "Zupa", "description": "Rosły i kremy" },
+    { "name": "Obiad", "description": "Główne danie" },
+    { "name": "Kolacja", "description": "Lżejsze wieczorne posiłki" },
+    { "name": "Deser", "description": "Słodkości" },
+    { "name": "Przekąska", "description": "Szybkie przekąski" }
+  ],
+  "tags": [
+    { "name": "szybkie", "description": "do 30 minut", "color": "#f59e0b", "emoji": "⚡" },
+    { "name": "wegetariańskie", "description": "bez mięsa", "color": "#22c55e", "emoji": "🥬" },
+    { "name": "jednogarnkowe", "description": "jeden garnek lub patelnia", "color": "#3b82f6", "emoji": "🍳" },
+    { "name": "polskie", "description": "klasyka kuchni polskiej", "color": "#dc2626", "emoji": "🇵🇱" },
+    { "name": "fit", "description": "lżejsze kalorycznie", "color": "#10b981", "emoji": "💪" },
+    { "name": "rozgrzewające", "description": "na chłodniejsze dni", "color": "#ea580c", "emoji": "🔥" },
+    { "name": "na imprezę", "description": "do dzielenia się", "color": "#a855f7", "emoji": "🎉" },
+    { "name": "ekonomiczne", "description": "niskie koszty składników", "color": "#64748b", "emoji": "💰" }
+  ],
+  "ingredients": [
+    { "name": "jajko kurze", "type": "nabiał", "origin": "PL" },
+    { "name": "masło", "type": "tłuszcz", "origin": "PL" },
+    { "name": "mleko", "type": "nabiał", "origin": "PL" },
+    { "name": "mąka pszenna", "type": "zboże", "origin": "PL" },
+    { "name": "cebula", "type": "warzywo", "origin": "PL" },
+    { "name": "czosnek", "type": "warzywo", "origin": "PL" },
+    { "name": "olej rzepakowy", "type": "tłuszcz", "origin": "PL" },
+    { "name": "sól", "type": "przyprawa", "origin": "—" },
+    { "name": "pieprz czarny", "type": "przyprawa", "origin": "—" },
+    { "name": "marchew", "type": "warzywo", "origin": "PL" },
+    { "name": "seler", "type": "warzywo", "origin": "PL" },
+    { "name": "por", "type": "warzywo", "origin": "PL" },
+    { "name": "kurczak", "type": "mięso", "origin": "PL" },
+    { "name": "makaron jajeczny", "type": "zboże", "origin": "PL" },
+    { "name": "pomidory w puszce", "type": "warzywo", "origin": "—" },
+    { "name": "burak", "type": "warzywo", "origin": "PL" },
+    { "name": "kapusta kiszona", "type": "warzywo", "origin": "PL" },
+    { "name": "ziemniak", "type": "warzywo", "origin": "PL" },
+    { "name": "ryż biały", "type": "zboże", "origin": "—" },
+    { "name": "spaghetti", "type": "zboże", "origin": "—" },
+    { "name": "ser feta", "type": "nabiał", "origin": "GR" },
+    { "name": "ogórek świeży", "type": "warzywo", "origin": "PL" },
+    { "name": "oliwki czarne", "type": "warzywo", "origin": "—" },
+    { "name": "wołowina gulaszowa", "type": "mięso", "origin": "PL" },
+    { "name": "papryka czerwona", "type": "warzywo", "origin": "PL" },
+    { "name": "mozzarella", "type": "nabiał", "origin": "IT" },
+    { "name": "drożdże instant", "type": "pieczenie", "origin": "—" },
+    { "name": "banan", "type": "owoc", "origin": "—" },
+    { "name": "płatki owsiane", "type": "zboże", "origin": "PL" },
+    { "name": "cukier", "type": "słodzik", "origin": "—" },
+    { "name": "kakao", "type": "pieczenie", "origin": "—" },
+    { "name": "awokado", "type": "warzywo", "origin": "—" },
+    { "name": "chleb razowy", "type": "pieczywo", "origin": "PL" },
+    { "name": "truskawki mrożone", "type": "owoc", "origin": "—" },
+    { "name": "jogurt naturalny", "type": "nabiał", "origin": "PL" },
+    { "name": "rozmaryn suszony", "type": "przyprawa", "origin": "—" }
+  ],
+  "recipes": [
+    {
+      "name": "Jajecznica na maśle",
+      "category": "Śniadanie",
+      "tags": ["szybkie", "ekonomiczne"],
+      "description": "Klasyyczna jajecznica na śniadanie.",
+      "introduction": "Prosty start dnia.",
+      "summary": "Miękkie jajka na maśle.",
+      "estimated_time": 10,
+      "portions": 2,
+      "steps": [
+        "Rozgrzej patelnię z kawałkiem masła.",
+        "Wbij jajka, lekko posól i pieprz.",
+        "Mieszaj na małym ogniu do zgęstnienia."
+      ],
+      "ingredients": [
+        { "name": "jajko kurze", "amount": 4, "unit": "szt" },
+        { "name": "masło", "amount": 20, "unit": "g" },
+        { "name": "sól", "amount": 1, "unit": "szczypta" },
+        { "name": "pieprz czarny", "amount": 1, "unit": "szczypta" }
+      ]
+    },
+    {
+      "name": "Owsianka z bananem",
+      "category": "Śniadanie",
+      "tags": ["szybkie", "fit", "wegetariańskie"],
+      "description": "Owsianka na mleku z owocem.",
+      "introduction": "Ciepła miska na zimne poranki.",
+      "summary": "Kremowa owsianka z bananem.",
+      "estimated_time": 15,
+      "portions": 2,
+      "steps": [
+        "Zagotuj mleko, wsyp płatki.",
+        "Gotuj 5–7 minut, mieszając.",
+        "Podawaj z pokrojonym bananem."
+      ],
+      "ingredients": [
+        { "name": "płatki owsiane", "amount": 100, "unit": "g" },
+        { "name": "mleko", "amount": 400, "unit": "ml" },
+        { "name": "banan", "amount": 1, "unit": "szt" },
+        { "name": "cukier", "amount": 1, "unit": "łyżeczka" }
+      ]
+    },
+    {
+      "name": "Naleśniki klasyczne",
+      "category": "Śniadanie",
+      "tags": ["polskie", "na imprezę"],
+      "description": "Cienkie naleśniki na słodko lub wytrawnie.",
+      "introduction": "Ciasto jak u babci.",
+      "summary": "Elastyczne naleśniki z mąki i jajek.",
+      "estimated_time": 30,
+      "portions": 4,
+      "steps": [
+        "Zmiksuj mleko, jajka, mąkę i szczyptę soli.",
+        "Smaż cienkie placki na rozgrzanej patelni.",
+        "Podawaj z ulubionym nadzieniem."
+      ],
+      "ingredients": [
+        { "name": "mąka pszenna", "amount": 250, "unit": "g" },
+        { "name": "mleko", "amount": 500, "unit": "ml" },
+        { "name": "jajko kurze", "amount": 2, "unit": "szt" },
+        { "name": "sól", "amount": 1, "unit": "szczypta" },
+        { "name": "olej rzepakowy", "amount": 2, "unit": "łyżka" }
+      ]
+    },
+    {
+      "name": "Rosół z makaronem",
+      "category": "Zupa",
+      "tags": ["polskie", "rozgrzewające"],
+      "description": "Tradycyjny rosół drobiowy.",
+      "introduction": "Długo gotowany bulion.",
+      "summary": "Klarowny rosół z makaronem.",
+      "estimated_time": 120,
+      "portions": 6,
+      "steps": [
+        "Zalej kurczaka i warzywa wodą, gotuj 1,5 h.",
+        "Przecedź bulion, oddziel mięso.",
+        "Ugotuj makaron osobno i podawaj w rosole."
+      ],
+      "ingredients": [
+        { "name": "kurczak", "amount": 1, "unit": "kg" },
+        { "name": "marchew", "amount": 3, "unit": "szt" },
+        { "name": "seler", "amount": 0.25, "unit": "szt" },
+        { "name": "por", "amount": 1, "unit": "szt" },
+        { "name": "cebula", "amount": 1, "unit": "szt" },
+        { "name": "makaron jajeczny", "amount": 200, "unit": "g" },
+        { "name": "sól", "amount": 1, "unit": "łyżeczka" }
+      ]
+    },
+    {
+      "name": "Zupa pomidorowa",
+      "category": "Zupa",
+      "tags": ["szybkie", "jednogarnkowe", "wegetariańskie"],
+      "description": "Kremowa zupa z pomidorów.",
+      "introduction": "Szybka zupa z puszki.",
+      "summary": "Pomidorowa z cebulą i śmietaną jogurtową.",
+      "estimated_time": 25,
+      "portions": 4,
+      "steps": [
+        "Podsmaż cebulę i czosnek na oleju.",
+        "Dodaj pomidory, zblenduj gładko.",
+        "Dopraw solą i pieprzem, podawaj z jogurtem."
+      ],
+      "ingredients": [
+        { "name": "pomidory w puszce", "amount": 800, "unit": "g" },
+        { "name": "cebula", "amount": 1, "unit": "szt" },
+        { "name": "czosnek", "amount": 2, "unit": "ząbek" },
+        { "name": "olej rzepakowy", "amount": 2, "unit": "łyżka" },
+        { "name": "jogurt naturalny", "amount": 100, "unit": "g" },
+        { "name": "sól", "amount": 1, "unit": "łyżeczka" }
+      ]
+    },
+    {
+      "name": "Barszcz czerwony",
+      "category": "Zupa",
+      "tags": ["polskie", "rozgrzewające", "wegetariańskie"],
+      "description": "Barszcz na zakwasie buraczanym.",
+      "introduction": "Wywar z buraków i warzyw.",
+      "summary": "Kwaskowy barszcz bez mięsa.",
+      "estimated_time": 50,
+      "portions": 4,
+      "steps": [
+        "Gotuj obrane buraki z marchewką i cebulą.",
+        "Dodaj sok z buraków, dopraw.",
+        "Podawaj z uszkami lub grzanką."
+      ],
+      "ingredients": [
+        { "name": "burak", "amount": 500, "unit": "g" },
+        { "name": "marchew", "amount": 1, "unit": "szt" },
+        { "name": "cebula", "amount": 1, "unit": "szt" },
+        { "name": "czosnek", "amount": 1, "unit": "ząbek" },
+        { "name": "sól", "amount": 1, "unit": "łyżeczka" },
+        { "name": "pieprz czarny", "amount": 0.5, "unit": "łyżeczka" }
+      ]
+    },
+    {
+      "name": "Spaghetti aglio e olio",
+      "category": "Obiad",
+      "tags": ["szybkie", "wegetariańskie", "jednogarnkowe"],
+      "description": "Włoski makaron z czosnkiem i oliwą.",
+      "introduction": "Cztery składniki, duży smak.",
+      "summary": "Spaghetti na maśle i oleju z czosnkiem.",
+      "estimated_time": 20,
+      "portions": 2,
+      "steps": [
+        "Ugotuj spaghetti al dente.",
+        "Podsmaż plasterki czosnku na oleju z masłem.",
+        "Wymieszaj makaron z patelnią, dopraw."
+      ],
+      "ingredients": [
+        { "name": "spaghetti", "amount": 200, "unit": "g" },
+        { "name": "czosnek", "amount": 4, "unit": "ząbek" },
+        { "name": "olej rzepakowy", "amount": 3, "unit": "łyżka" },
+        { "name": "masło", "amount": 15, "unit": "g" },
+        { "name": "sól", "amount": 1, "unit": "łyżeczka" }
+      ]
+    },
+    {
+      "name": "Kurczak z papryką i ryżem",
+      "category": "Obiad",
+      "tags": ["jednogarnkowe", "ekonomiczne"],
+      "description": "Pokrojony kurczak z warzywami i ryżem.",
+      "introduction": "Jedna patelnia i garnek.",
+      "summary": "Sycący obiad z białym ryżem.",
+      "estimated_time": 40,
+      "portions": 4,
+      "steps": [
+        "Usmaż kurczaka na oleju z cebulą.",
+        "Dodaj paprykę, dusić 10 minut.",
+        "Podawaj z ugotowanym ryżem."
+      ],
+      "ingredients": [
+        { "name": "kurczak", "amount": 500, "unit": "g" },
+        { "name": "cebula", "amount": 2, "unit": "szt" },
+        { "name": "papryka czerwona", "amount": 2, "unit": "szt" },
+        { "name": "ryż biały", "amount": 300, "unit": "g" },
+        { "name": "olej rzepakowy", "amount": 2, "unit": "łyżka" },
+        { "name": "sól", "amount": 1, "unit": "łyżeczka" }
+      ]
+    },
+    {
+      "name": "Ryż z warzywami",
+      "category": "Obiad",
+      "tags": ["wegetariańskie", "fit", "ekonomiczne"],
+      "description": "Ryż smażony z marchewką i groszkiem (marchew).",
+      "introduction": "Lekki obiad bez mięsa.",
+      "summary": "Ryż z podsmażonymi warzywami.",
+      "estimated_time": 35,
+      "portions": 3,
+      "steps": [
+        "Ugotuj ryż.",
+        "Podsmaż cebulę, marchew i czosnek.",
+        "Wymieszaj z ryżem, dopraw."
+      ],
+      "ingredients": [
+        { "name": "ryż biały", "amount": 250, "unit": "g" },
+        { "name": "marchew", "amount": 2, "unit": "szt" },
+        { "name": "cebula", "amount": 1, "unit": "szt" },
+        { "name": "czosnek", "amount": 2, "unit": "ząbek" },
+        { "name": "olej rzepakowy", "amount": 1, "unit": "łyżka" },
+        { "name": "sól", "amount": 1, "unit": "łyżeczka" }
+      ]
+    },
+    {
+      "name": "Kapuśniak na kiszonej",
+      "category": "Zupa",
+      "tags": ["polskie", "rozgrzewające", "jednogarnkowe"],
+      "description": "Kapuśniak z kiszoną kapustą.",
+      "introduction": "Zupa na zimne dni.",
+      "summary": "Kwaśny kapuśniak z ziemniakiem.",
+      "estimated_time": 60,
+      "portions": 4,
+      "steps": [
+        "Gotuj ziemniaki i kapustę w bulionie warzywnym.",
+        "Dodaj podsmażoną cebulę z marchewką.",
+        "Dopraw solą i pieprzem."
+      ],
+      "ingredients": [
+        { "name": "kapusta kiszona", "amount": 500, "unit": "g" },
+        { "name": "ziemniak", "amount": 3, "unit": "szt" },
+        { "name": "marchew", "amount": 1, "unit": "szt" },
+        { "name": "cebula", "amount": 1, "unit": "szt" },
+        { "name": "olej rzepakowy", "amount": 1, "unit": "łyżka" },
+        { "name": "sól", "amount": 1, "unit": "łyżeczka" }
+      ]
+    },
+    {
+      "name": "Placki ziemniaczane",
+      "category": "Obiad",
+      "tags": ["polskie", "ekonomiczne", "wegetariańskie"],
+      "description": "Chrupiące placki z tartych ziemniaków.",
+      "introduction": "Klasyk polskiej kuchni.",
+      "summary": "Placki z jajkiem i cebulą.",
+      "estimated_time": 45,
+      "portions": 4,
+      "steps": [
+        "Zetrzyj ziemniaki i cebulę, odciśnij sok.",
+        "Dodaj jajko, mąkę, sól.",
+        "Smaż placki na oleju z obu stron."
+      ],
+      "ingredients": [
+        { "name": "ziemniak", "amount": 1, "unit": "kg" },
+        { "name": "cebula", "amount": 1, "unit": "szt" },
+        { "name": "jajko kurze", "amount": 2, "unit": "szt" },
+        { "name": "mąka pszenna", "amount": 3, "unit": "łyżka" },
+        { "name": "olej rzepakowy", "amount": 4, "unit": "łyżka" },
+        { "name": "sól", "amount": 1, "unit": "łyżeczka" }
+      ]
+    },
+    {
+      "name": "Sałatka grecka",
+      "category": "Kolacja",
+      "tags": ["szybkie", "fit", "wegetariańskie"],
+      "description": "Sałatka z fetą i oliwkami.",
+      "introduction": "Bez gotowania.",
+      "summary": "Świeże warzywa z serem feta.",
+      "estimated_time": 15,
+      "portions": 2,
+      "steps": [
+        "Pokrój warzywa w kostkę.",
+        "Dodaj fetę i oliwki.",
+        "Skrop olejem, dopraw oregano (pieprz i sól)."
+      ],
+      "ingredients": [
+        { "name": "ogórek świeży", "amount": 1, "unit": "szt" },
+        { "name": "papryka czerwona", "amount": 1, "unit": "szt" },
+        { "name": "cebula", "amount": 0.5, "unit": "szt" },
+        { "name": "ser feta", "amount": 150, "unit": "g" },
+        { "name": "oliwki czarne", "amount": 50, "unit": "g" },
+        { "name": "olej rzepakowy", "amount": 2, "unit": "łyżka" }
+      ]
+    },
+    {
+      "name": "Zapiekanka makaronowa",
+      "category": "Obiad",
+      "tags": ["na imprezę", "jednogarnkowe"],
+      "description": "Makaron zapiekany z serem i pomidorami.",
+      "introduction": "Danie do dużego garnka.",
+      "summary": "Makaron z sosem pomidorowym pod mozzarellą.",
+      "estimated_time": 50,
+      "portions": 6,
+      "steps": [
+        "Ugotuj makaron, wymieszaj z pomidorami i cebulą.",
+        "Przełóż do naczynia, przykryj serem.",
+        "Piec 20 minut w 180°C."
+      ],
+      "ingredients": [
+        { "name": "makaron jajeczny", "amount": 400, "unit": "g" },
+        { "name": "pomidory w puszce", "amount": 400, "unit": "g" },
+        { "name": "cebula", "amount": 1, "unit": "szt" },
+        { "name": "mozzarella", "amount": 250, "unit": "g" },
+        { "name": "olej rzepakowy", "amount": 1, "unit": "łyżka" }
+      ]
+    },
+    {
+      "name": "Gulasz wołowy",
+      "category": "Obiad",
+      "tags": ["rozgrzewające", "polskie"],
+      "description": "Wołowina duszona z papryką i cebulą.",
+      "introduction": "Wolno gotowane mięso.",
+      "summary": "Gęsty gulasz na obiad.",
+      "estimated_time": 90,
+      "portions": 4,
+      "steps": [
+        "Obsmaż wołowinę na oleju.",
+        "Dodaj cebulę, paprykę, czosnek, duś pod przykryciem.",
+        "Podawaj z chlebem lub ziemniakami."
+      ],
+      "ingredients": [
+        { "name": "wołowina gulaszowa", "amount": 600, "unit": "g" },
+        { "name": "cebula", "amount": 2, "unit": "szt" },
+        { "name": "papryka czerwona", "amount": 1, "unit": "szt" },
+        { "name": "czosnek", "amount": 3, "unit": "ząbek" },
+        { "name": "olej rzepakowy", "amount": 2, "unit": "łyżka" },
+        { "name": "sól", "amount": 1, "unit": "łyżeczka" }
+      ]
+    },
+    {
+      "name": "Pizza margherita domowa",
+      "category": "Kolacja",
+      "tags": ["na imprezę", "wegetariańskie"],
+      "description": "Cienkie ciasto z pomidorami i mozzarellą.",
+      "introduction": "Pizza z piekarnika.",
+      "summary": "Proste ciasto i sos pomidorowy.",
+      "estimated_time": 70,
+      "portions": 2,
+      "steps": [
+        "Wyrób ciasto z mąki, drożdży, wody (mleko) i soli.",
+        "Posmaruj sosm z puszki, dodaj ser.",
+        "Piec 12–15 minut w najwyższej temperaturze."
+      ],
+      "ingredients": [
+        { "name": "mąka pszenna", "amount": 300, "unit": "g" },
+        { "name": "drożdże instant", "amount": 7, "unit": "g" },
+        { "name": "mleko", "amount": 200, "unit": "ml" },
+        { "name": "pomidory w puszce", "amount": 200, "unit": "g" },
+        { "name": "mozzarella", "amount": 200, "unit": "g" },
+        { "name": "olej rzepakowy", "amount": 1, "unit": "łyżka" }
+      ]
+    },
+    {
+      "name": "Pancakes amerykańskie",
+      "category": "Śniadanie",
+      "tags": ["na imprezę", "szybkie"],
+      "description": "Grube pancakes na słodko.",
+      "introduction": "Śniadanie w stylu amerykańskim.",
+      "summary": "Puszyste pancakes z mlekiem i mąką.",
+      "estimated_time": 25,
+      "portions": 3,
+      "steps": [
+        "Wymieszaj mąkę, mleko, jajka i cukier.",
+        "Smaż małe placuszki na maśle.",
+        "Podawaj z syropem lub owocami."
+      ],
+      "ingredients": [
+        { "name": "mąka pszenna", "amount": 200, "unit": "g" },
+        { "name": "mleko", "amount": 250, "unit": "ml" },
+        { "name": "jajko kurze", "amount": 2, "unit": "szt" },
+        { "name": "cukier", "amount": 2, "unit": "łyżka" },
+        { "name": "masło", "amount": 30, "unit": "g" }
+      ]
+    },
+    {
+      "name": "Smoothie truskawkowe",
+      "category": "Przekąska",
+      "tags": ["szybkie", "fit"],
+      "description": "Zimne smoothie na jogurcie.",
+      "introduction": "Blend i gotowe.",
+      "summary": "Kremowe smoothie truskawkowe.",
+      "estimated_time": 5,
+      "portions": 2,
+      "steps": [
+        "Wrzuć wszystkie składniki do blendera.",
+        "Miksuj do gładkości.",
+        "Podawaj od razu."
+      ],
+      "ingredients": [
+        { "name": "truskawki mrożone", "amount": 300, "unit": "g" },
+        { "name": "jogurt naturalny", "amount": 200, "unit": "g" },
+        { "name": "mleko", "amount": 100, "unit": "ml" },
+        { "name": "banan", "amount": 1, "unit": "szt" }
+      ]
+    },
+    {
+      "name": "Brownie czekoladowe",
+      "category": "Deser",
+      "tags": ["na imprezę"],
+      "description": "Ciężkie brownie z kakao.",
+      "introduction": "Deser do kawy.",
+      "summary": "Wilgotne brownie z jajek i masła.",
+      "estimated_time": 45,
+      "portions": 8,
+      "steps": [
+        "Rozpuść masło, wymieszaj z cukrem, jajkami i kakao.",
+        "Dodaj mąkę, wlej do formy.",
+        "Piec 25 minut w 175°C."
+      ],
+      "ingredients": [
+        { "name": "masło", "amount": 150, "unit": "g" },
+        { "name": "cukier", "amount": 200, "unit": "g" },
+        { "name": "jajko kurze", "amount": 3, "unit": "szt" },
+        { "name": "kakao", "amount": 50, "unit": "g" },
+        { "name": "mąka pszenna", "amount": 100, "unit": "g" }
+      ]
+    },
+    {
+      "name": "Kanapki z awokado",
+      "category": "Przekąska",
+      "tags": ["szybkie", "fit", "wegetariańskie"],
+      "description": "Tosty z awokado i jajkiem.",
+      "introduction": "Ekspresowa przekąska.",
+      "summary": "Chleb z pastą z awokado.",
+      "estimated_time": 10,
+      "portions": 2,
+      "steps": [
+        "Rozgnieć awokado z sokiem cytryny (sól, pieprz).",
+        "Posmaruj chleb, dodaj plasterki jajka.",
+        "Podawaj od razu."
+      ],
+      "ingredients": [
+        { "name": "chleb razowy", "amount": 4, "unit": "kromka" },
+        { "name": "awokado", "amount": 1, "unit": "szt" },
+        { "name": "jajko kurze", "amount": 2, "unit": "szt" },
+        { "name": "sól", "amount": 1, "unit": "szczypta" }
+      ]
+    },
+    {
+      "name": "Ziemniaki pieczone z rozmarynem",
+      "category": "Kolacja",
+      "tags": ["wegetariańskie", "ekonomiczne", "jednogarnkowe"],
+      "description": "Pokrąglone ziemniaki z przyprawami.",
+      "introduction": "Piekarnik robi robotę.",
+      "summary": "Chrupiące ćwiartki ziemniaka.",
+      "estimated_time": 55,
+      "portions": 4,
+      "steps": [
+        "Pokrój ziemniaki, wymieszaj z olejem i rozmarynem.",
+        "Rozłóż na blasze.",
+        "Piec 40–45 minut w 200°C, na koniec posól."
+      ],
+      "ingredients": [
+        { "name": "ziemniak", "amount": 1, "unit": "kg" },
+        { "name": "olej rzepakowy", "amount": 3, "unit": "łyżka" },
+        { "name": "rozmaryn suszony", "amount": 1, "unit": "łyżeczka" },
+        { "name": "czosnek", "amount": 2, "unit": "ząbek" },
+        { "name": "sól", "amount": 1, "unit": "łyżeczka" }
+      ]
+    }
+  ]
+}

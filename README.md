@@ -29,6 +29,16 @@ Backend czeka na healthcheck bazy, a przy pierwszym uruchomieniu wykonuje migrac
 
 **Problemy:** jeśli backend pada przy starcie, sprawdź `docker compose logs backend` oraz czy `.env` ma te same `DB_*` co przy pierwszym `up` (zmiana hasła przy istniejącym wolumenie wymaga `docker compose down -v` albo ręcznej zmiany w bazie).
 
+### Seed — 20 przepisów (zadanie 0.6)
+
+Po działającym stacku i migracjach:
+
+```bash
+docker compose run --rm backend python -m seed.run
+```
+
+Skrypt czyta `backend/seed/data.json`. Uruchomienie **dwa razy** nie powiela przepisów (identyfikacja po nazwie). Składniki powtarzają się w wielu przepisach z różnymi jednostkami — pod testy listy zakupów.
+
 # Schemat Bazy Danych (ERD)
 
 ```mermaid

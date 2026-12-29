@@ -1,0 +1,1 @@
+"""Dane startowe (seed) — patrz seed.run i seed/data.json."""
