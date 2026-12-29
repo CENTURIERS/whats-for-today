@@ -6,6 +6,7 @@ from mealdb.exceptions import (
     MealDBParseError,
     MealDBTimeout,
 )
+from mealdb.measures import ParsedMeasure, parse_measure
 from mealdb.schemas import MealDetail, MealIngredient, MealSummary
 
 __all__ = [
@@ -18,4 +19,6 @@ __all__ = [
     "MealDetail",
     "MealIngredient",
     "MealSummary",
+    "ParsedMeasure",
+    "parse_measure",
 ]
