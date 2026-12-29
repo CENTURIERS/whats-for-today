@@ -4,6 +4,7 @@ from datetime import date, datetime
 
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     Date,
     DateTime,
     Float,
@@ -208,10 +209,11 @@ class Rating(Base):
     __tablename__ = "rating"
     __table_args__ = (
         UniqueConstraint("user_id", "recipe_id", name="uq_rating_user_recipe"),
+        CheckConstraint("rating >= 1 AND rating <= 5", name="ck_rating_value"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    rating: Mapped[int | None] = mapped_column(Integer)
+    rating: Mapped[int] = mapped_column(Integer, nullable=False)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
     recipe_id: Mapped[int] = mapped_column(ForeignKey("recipe.id"), nullable=False)
     topic: Mapped[str | None] = mapped_column(String)

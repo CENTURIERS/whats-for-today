@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from imports.router import router as imports_router
+from ratings.router import router as ratings_router
 from recipes.router import router as recipes_router
 
 app = FastAPI(title="What's for Today")
@@ -15,6 +16,7 @@ app.add_middleware(
 
 app.include_router(recipes_router)
 app.include_router(imports_router)
+app.include_router(ratings_router)
 
 
 @app.get("/")
