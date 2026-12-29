@@ -3,3 +3,6 @@ fastapi
 sqlalchemy
 alembic
 psycopg2-binary
+httpx
+pytest
+pytest-asyncio
